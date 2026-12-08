@@ -145,7 +145,7 @@ static VEHICLE_AUTO_CENTER_MODE: AtomicU8 = AtomicU8::new(AutoCenterMode::On as 
 static AUTO_CENTER_DELAY_BITS: AtomicU32 = AtomicU32::new(0);
 const DEFAULT_AUTO_CENTER_DELAY: f32 = 1.5;
 const MIN_AUTO_CENTER_DELAY: f32 = 0.5;
-const MAX_AUTO_CENTER_DELAY: f32 = 10.0;
+const MAX_AUTO_CENTER_DELAY: f32 = 2.5;
 /// `keyboard_driving` / `LARP_KEYBOARD_DRIVING` (on by default in Classic PC; `crate::vehicle`).
 static KEYBOARD_DRIVING: AtomicBool = AtomicBool::new(false);
 /// The capture was let go because the world map opened; taken back when it closes.

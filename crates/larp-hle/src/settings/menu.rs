@@ -106,7 +106,7 @@ const SENS_STEPS: &[f32] = &[
 ];
 
 /// How long `auto` vehicle auto-center holds after mouse motion, seconds.
-const AUTO_CENTER_DELAYS: &[f32] = &[1.5, 2.0, 2.5, 3.0, 4.0, 5.0];
+const AUTO_CENTER_DELAYS: &[f32] = &[1.5, 2.0, 2.5];
 
 /// The auto-center row's choices: off, `auto` at each of
 /// [`AUTO_CENTER_DELAYS`], on.

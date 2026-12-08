@@ -47,7 +47,7 @@ pub(super) const STARTS: &[Start] = &[
         key: "vehicle_auto_center_delay",
         store: Store::Controls,
         // As `mouse::set_vehicle_auto_center_delay` writes them.
-        values: &[("1.5", "1.5 s"), ("2.0", "2 s"), ("2.5", "2.5 s"), ("3.0", "3 s"), ("4.0", "4 s"), ("5.0", "5 s")],
+        values: &[("1.5", "1.5 s"), ("2.0", "2 s"), ("2.5", "2.5 s")],
         first: None,
     },
     Start {
