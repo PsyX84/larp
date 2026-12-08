@@ -53,6 +53,26 @@ pub(super) const STARTS: &[Start] = &[
     Start { key: "wheel_invert", store: Store::Controls, values: OFF_ON, first: Some("LARP_WHEEL_SCROLL_INVERT") },
     Start { key: "scroll_scope_zoom", store: Store::Controls, values: ON_OFF, first: None },
     Start {
+        key: "scope_sensitivity",
+        store: Store::Controls,
+        // As `mouse::set_scope_sensitivity` writes them.
+        values: &[
+            ("1.00", "1x"),
+            ("0.90", "0.9x"),
+            ("0.80", "0.8x"),
+            ("0.70", "0.7x"),
+            ("0.60", "0.6x"),
+            ("0.50", "0.5x"),
+            ("0.40", "0.4x"),
+            ("0.30", "0.3x"),
+            ("0.20", "0.2x"),
+            ("0.10", "0.1x"),
+            ("1.25", "1.25x"),
+            ("1.50", "1.5x"),
+        ],
+        first: None,
+    },
+    Start {
         key: "controls",
         store: Store::Menu,
         values: &[("auto", "menu.choice.auto"), ("mnk", "look.controls.mnk"), ("pad", "look.controls.pad")],
@@ -326,6 +346,7 @@ fn set_live_option(key: &str, value: &str) -> Option<Result<PathBuf, String>> {
     use crate::modules::gameinput::mouse;
     match key {
         "scroll_scope_zoom" => Some(mouse::set_scope_wheel_zoom(value == "1")),
+        "scope_sensitivity" => value.parse().ok().map(mouse::set_scope_sensitivity),
         _ => None,
     }
 }
